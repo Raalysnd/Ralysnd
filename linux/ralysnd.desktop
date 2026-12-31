@@ -1,0 +1,11 @@
+[Desktop Entry]
+Type=Application
+Name=Ralysnd
+GenericName=VPN & Cloudflare client
+Comment=Multi-protocol VPN & Cloudflare control client
+Exec=ralysnd
+Icon=ralysnd
+Terminal=false
+Categories=Network;
+Keywords=vpn;proxy;cloudflare;xray;warp;ralysnd;
+StartupWMClass=com.ralysnd.vpn

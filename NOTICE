@@ -1,0 +1,26 @@
+Ralysnd
+Copyright (C) 2026 Ralysnd (github.com/Raalysnd)
+
+Ralysnd is based on MiliConfig VPN by Milad Jahani (GPL-3.0).
+Upstream source: https://github.com/miladjahani/Milinovpn
+Forked from MiliConfig VPN v4.9.11 (commit 3ff55c1).
+
+This program is free software: you can redistribute it and/or modify it under the terms of
+the GNU General Public License as published by the Free Software Foundation, version 3.
+It is distributed WITHOUT ANY WARRANTY. See the LICENSE file for the full text.
+
+Changes made in Ralysnd (summary):
+- New name, application id (com.ralysnd.vpn), icons, splash and brand mark.
+- New design system ("Ralysnd Aurora"): palettes, typography, radii, components,
+  connect button, navigation and backgrounds.
+- Release artifacts, desktop binaries and the in-app updater point to Ralysnd's repository.
+
+Third-party components keep their own licenses, including:
+- Xray-core and MiLi-Core (MPL-2.0 / as published by their authors)
+- Mihomo / Clash.Meta and MiLi-Mihomo (GPL-3.0)
+- Psiphon tunnel-core (GPL-3.0), Tor and lyrebird (BSD-style)
+- Concord, Aether (as published by their authors)
+- Flutter and Dart packages (see Settings → About → Open-source license → Third-party)
+- Manrope font (SIL OFL 1.1, assets/fonts/OFL-Manrope.txt)
+- Vazirmatn font (SIL OFL 1.1, assets/fonts/OFL-Vazirmatn.txt)
+- Open Sans, JetBrains Mono, Twemoji (as bundled upstream, assets/fonts/OFL.txt)
