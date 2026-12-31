@@ -1,0 +1,31 @@
+name: Import source
+on:
+  push:
+    branches: [main]
+    paths: ['.github/workflows/import-source.yml']
+  workflow_dispatch:
+permissions:
+  contents: write
+jobs:
+  import:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Download and unpack source zip
+        run: |
+          set -euo pipefail
+          curl -fsSL --retry 3 -o /tmp/source.zip "https://filebin.net/pujh3hhy18z1e66d/ralysnd-source.zip"
+          echo "eea15878e3eda51832ea11218f4a5a57363d61633da04b9d88c1f1ddaff42413  /tmp/source.zip" | sha256sum -c -
+          mkdir -p /tmp/unpacked
+          unzip -q /tmp/source.zip -d /tmp/unpacked
+          rsync -a --exclude '.git' --exclude '.github/workflows/import-source.yml' /tmp/unpacked/ralysnd/ ./
+          rm -f .github/workflows/import-source.yml
+          ls pubspec.yaml android .github/workflows/release.yml
+      - name: Commit source to main
+        run: |
+          set -euo pipefail
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add -A
+          git commit -m "Import Ralysnd 4.9.11 source"
+          git push origin HEAD:main
