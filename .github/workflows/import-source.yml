@@ -6,7 +6,6 @@ on:
   workflow_dispatch:
 permissions:
   contents: write
-  workflows: write
 jobs:
   import:
     runs-on: ubuntu-latest
@@ -19,9 +18,9 @@ jobs:
           echo "eea15878e3eda51832ea11218f4a5a57363d61633da04b9d88c1f1ddaff42413  /tmp/source.zip" | sha256sum -c -
           mkdir -p /tmp/unpacked
           unzip -q /tmp/source.zip -d /tmp/unpacked
-          rsync -a --exclude '.git' --exclude '.github/workflows/import-source.yml' /tmp/unpacked/ralysnd/ ./
+          rsync -a --exclude '.git' --exclude '.github/workflows/' /tmp/unpacked/ralysnd/ ./
           rm -f .github/workflows/import-source.yml
-          ls pubspec.yaml android .github/workflows/release.yml
+          ls pubspec.yaml android
       - name: Commit source to main
         run: |
           set -euo pipefail
