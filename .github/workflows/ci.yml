@@ -1,0 +1,46 @@
+name: CI
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+
+permissions:
+  contents: read
+
+jobs:
+  analyze-and-test:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 20
+
+      - name: Worker protocol tests
+        run: node scripts/test_worker_protocol.mjs
+
+      - name: Version consistency check
+        run: |
+          PUB_VER="$(awk '/^version:/ {split($2,a,"+"); print a[1]}' pubspec.yaml)"
+          DART_VER="$(sed -n "s/^const String kAppVersion = '\([^']*\)';/\1/p" lib/version.dart)"
+          test "$PUB_VER" = "$DART_VER"
+
+      - uses: subosito/flutter-action@v2
+        with:
+          flutter-version: 3.47.7
+          channel: stable
+          cache: true
+
+      - run: flutter pub get --enforce-lockfile
+
+      - name: Routing data for tests
+        run: bash scripts/fetch_geo.sh
+
+      # Warnings are fixed; only informational hints are allowed for now.
+      - name: Analyze
+        run: flutter analyze --no-fatal-infos
+
+      - name: Tests
+        run: flutter test --no-pub --concurrency=1 --timeout 120s
