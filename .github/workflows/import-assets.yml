@@ -1,0 +1,27 @@
+name: Import assets
+on:
+  workflow_dispatch:
+permissions:
+  contents: write
+jobs:
+  import:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: release/v4.9.11
+      - name: Download source and restore assets
+        run: |
+          set -euo pipefail
+          curl -fsSL --retry 3 -o /tmp/source.zip "https://filebin.net/pujh3hhy18z1e66d/ralysnd-source.zip"
+          mkdir -p /tmp/unpacked
+          unzip -q /tmp/source.zip -d /tmp/unpacked
+          mkdir -p assets/mili assets/route_svg
+          cp -r /tmp/unpacked/ralysnd/assets/mili/. assets/mili/
+          cp -r /tmp/unpacked/ralysnd/assets/route_svg/. assets/route_svg/
+          ls assets/mili/ip_pool.json
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add -f assets/mili assets/route_svg
+          git commit -m "Restore assets/mili and assets/route_svg"
+          git push origin HEAD:release/v4.9.11
